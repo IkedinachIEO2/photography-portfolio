@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ikedinachi Okpara — Event & Documentary Photography</title>
+  <meta name="description"
+    content="Ikedinachi Okpara is an event and documentary photographer based in Port Harcourt, Nigeria.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Decorative blobs (pure CSS, no images) -->
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <a href="index.html" class="logo">IKEDINACHI OKPARA</a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"
+      aria-controls="site-nav">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav">
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ============================================
+       HERO
+       ============================================ -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-kicker" data-reveal>Event &amp; documentary photographer</p>
+      <h1 data-reveal>Ikedinachi<br>Okpara</h1>
+      <p class="hero-sub" data-reveal>Port Harcourt, Nigeria</p>
+      <p class="hero-intro" data-reveal>
+        I photograph people as they are — at weddings, in the streets, and
+        in the quiet in-between moments that make a day feel real.
+      </p>
+      <div class="hero-actions" data-reveal>
+        <a href="work.html" class="btn btn-solid">View the work</a>
+        <a href="contact.html" class="btn btn-ghost">Book a shoot</a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-image" id="hero-image">
+        <!-- Filled by JS from Google Sheets -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       INTRODUCTION — the style
+       ============================================ -->
+  <section class="intro">
+    <div class="intro-inner">
+      <div data-reveal>
+        <p class="intro-kicker">The style</p>
+        <p class="intro-lead">
+          Documentary at heart, event in practice — I stay out of the way and
+          let the day unfold, catching the moments that would otherwise pass
+          unnoticed.
+        </p>
+      </div>
+      <div data-reveal>
+        <p class="intro-body">
+          My work leans on natural light, close observation, and patience.
+          I'm less interested in posed perfection than in the real texture of
+          an event — the laughter between frames, the nervous hands, the quiet
+          glances.
+        </p>
+        <p class="intro-body">
+          Whether it's a wedding, a cultural festival, a corporate gathering,
+          or a street story, the goal is the same: honest photographs that
+          feel like the day actually felt.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       PROCESS STRIP (dark)
+       ============================================ -->
+  <section class="process">
+    <div class="process-inner">
+      <h2 class="process-title" data-reveal>How I work</h2>
+      <div class="process-grid">
+        <div class="process-item" data-reveal>
+          <span class="process-num">01</span>
+          <h3>Observe</h3>
+          <p>I arrive early, watch the room, and learn the rhythm of the day before I raise the camera.</p>
+        </div>
+        <div class="process-item" data-reveal>
+          <span class="process-num">02</span>
+          <h3>Document</h3>
+          <p>Available light, minimal direction, and a documentary eye. I move quietly and stay out of the way.</p>
+        </div>
+        <div class="process-item" data-reveal>
+          <span class="process-num">03</span>
+          <h3>Deliver</h3>
+          <p>Edited, colour-graded, and delivered as a cohesive story — not just a folder of images.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FEATURED COLLECTIONS
+       ============================================ -->
+  <section class="featured">
+    <div class="featured-head">
+      <h2 class="section-title" data-reveal>Recent work</h2>
+      <p class="section-sub" data-reveal>
+        A few recent events and documentary series. The full archive lives on the work page.
+      </p>
+    </div>
+    <div id="collection-grid" class="collection-grid">
+      <!-- Filled by JS from Google Sheets -->
+    </div>
+    <div class="featured-cta" data-reveal>
+      <a href="work.html" class="btn btn-ghost">See all work</a>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CALL TO ACTION (dark)
+       ============================================ -->
+  <section class="callout">
+    <div class="callout-inner">
+      <p class="callout-kicker" data-reveal>Bookings &amp; commissions</p>
+      <h2 class="callout-title" data-reveal>
+        Have an event<br>coming up?
+      </h2>
+      <p class="callout-body" data-reveal>
+        Weddings, cultural events, corporate gatherings, and documentary
+        commissions. Tell me about the day and I'll tell you how I'd cover it.
+      </p>
+      <a href="contact.html" class="btn btn-light" data-reveal>Get in touch</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Ikedinachi Okpara</p>
+  </footer>
+
+  <script src="js/sheets.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

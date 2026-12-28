@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Ikedinachi Okpara</title>
+  <meta name="description"
+    content="Get in touch with Ikedinachi Okpara for event and documentary photography bookings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">IKEDINACHI OKPARA</a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"
+      aria-controls="site-nav">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav">
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="contact">
+    <section class="contact-head">
+      <p class="hero-kicker" data-reveal>Contact</p>
+      <h1 class="contact-title" data-reveal>Let's talk</h1>
+      <p class="contact-lead" data-reveal>
+        Tell me about your event or project and I'll get back to you within
+        a couple of days.
+      </p>
+    </section>
+
+    <section class="contact-body">
+      <div class="contact-card" data-reveal>
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <a class="contact-value" href="mailto:hello@ikedinachiokpara.com">
+            hello@ikedinachiokpara.com
+          </a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Phone / WhatsApp</span>
+          <a class="contact-value" href="tel:+2348000000000">
+            +234 800 000 0000
+          </a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Instagram</span>
+          <a class="contact-value" href="https://instagram.com/" target="_blank" rel="noopener">
+            @ikedinachiokpara
+          </a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Location</span>
+          <span class="contact-value">Port Harcourt, Nigeria</span>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contact-form" action="mailto:hello@ikedinachiokpara.com" method="post"
+        enctype="text/plain" data-reveal>
+        <div class="form-row">
+          <label class="form-label" for="name">Name</label>
+          <input class="form-input" type="text" id="name" name="name" required>
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-input" type="email" id="email" name="email" required>
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="subject">Subject</label>
+          <input class="form-input" type="text" id="subject" name="subject">
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="message">Message</label>
+          <textarea class="form-input form-textarea" id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button class="btn btn-solid" type="submit">Send message</button>
+        <p class="form-note">
+          Or email directly at
+          <a href="mailto:hello@ikedinachiokpara.com">hello@ikedinachiokpara.com</a>.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Ikedinachi Okpara</p>
+  </footer>
+
+  <script src="js/sheets.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/project.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
