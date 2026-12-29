@@ -100,6 +100,10 @@ Two options:
   (the `replyTo` is set).
 - The form has a hidden honeypot field. Bots that fill it are silently
   discarded.
+- Every submission appears as a new row in the **`Contact`** tab with
+  columns: `timestamp, name, email, phone, preferred, subject, message`.
+- `preferred` records how the visitor wants to be contacted
+  (`email`, `phone`, or `whatsapp`).
 
 ## The Apps Script (Google Sheet backend)
 
@@ -217,4 +221,3 @@ from Cloudinary, so they load too.
 
 The homepage marquee, the work page filter, and the collection page
 (`collection.html?name=...`) all pick it up automatically.
-```
