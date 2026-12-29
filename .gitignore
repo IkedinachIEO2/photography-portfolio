@@ -1,1 +1,25 @@
-##EMPTY
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Local environment / secrets (if you add any later)
+.env
+.env.local
+.env.*.local
+
+# Node (if you ever run npx serve / a local build)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Optional: local test artifacts
+*.tmp
+.cache/
