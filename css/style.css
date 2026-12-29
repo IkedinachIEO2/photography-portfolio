@@ -2135,6 +2135,20 @@ a.contact-value:hover {
   background: var(--light);
   color: var(--dark);
 }
+
+/* Select styled like the other inputs */
+.form-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  padding-right: 1.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23777' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.25rem center;
+  background-size: 10px 6px;
+}
 /* ============================================
    RESPONSIVE
    ============================================ */

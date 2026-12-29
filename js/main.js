@@ -189,6 +189,8 @@ function initMobileCta() {
     const payload = {
       name: form.name.value.trim(),
       email: form.email.value.trim(),
+      phone: form.phone ? form.phone.value.trim() : "",
+      preferred: form.preferred ? form.preferred.value : "email",
       subject: form.subject.value.trim(),
       message: form.message.value.trim(),
       website: form.website ? form.website.value.trim() : "",
