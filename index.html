@@ -7,6 +7,13 @@
   <title>Ikedinachi Okpara — Event & Documentary Photography</title>
   <meta name="description"
     content="Ikedinachi Okpara is an event and documentary photographer based in Port Harcourt, Nigeria.">
+  <meta property="og:title" content="Ikedinachi Okpara — Event & Documentary Photography">
+  <meta property="og:description" content="Event and documentary photographer based in Port Harcourt, Nigeria.">
+  <meta property="og:type" content="website">
+  <meta property="og:image"
+    content="https://res.cloudinary.com/YOUR_CLOUD/image/upload/w_1200,f_auto,q_auto/og-image.jpg">
+  <meta property="og:url" content="https://ikedinachiokpara.com/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -24,7 +31,9 @@
 
   <!-- Header / Navigation -->
   <header class="site-header">
-    <a href="index.html" class="logo">IKEDINACHI OKPARA</a>
+    <a href="index.html" class="logo" aria-label="Ikedinachi Okpara — home">
+      <img src="assets/ike-logo.png" alt="Ikedinachi Okpara" class="logo-img">
+    </a>
 
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"
       aria-controls="site-nav">
@@ -45,6 +54,10 @@
        ============================================ -->
   <section class="hero">
     <div class="hero-text">
+      <p class="status-badge" data-reveal>
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="booking-status">Now booking 2026–27</span>
+      </p>
       <p class="hero-kicker" data-reveal>Event &amp; documentary photographer</p>
       <h1 data-reveal>Ikedinachi<br>Okpara</h1>
       <p class="hero-sub" data-reveal>Port Harcourt, Nigeria</p>
@@ -52,9 +65,16 @@
         I photograph people as they are — at weddings, in the streets, and
         in the quiet in-between moments that make a day feel real.
       </p>
+      <p class="hero-pricing" data-reveal>
+        Weddings from ₦XXX,XXX · Events from ₦XX,XXX · Editorial on request
+      </p>
+      <p class="hero-pricing" data-reveal>
+        Three packages, from half-day to full coverage. Pricing on request.
+      </p>
+
       <div class="hero-actions" data-reveal>
-        <a href="work.html" class="btn btn-solid">View the work</a>
-        <a href="contact.html" class="btn btn-ghost">Book a shoot</a>
+        <a href="contact.html" class="btn btn-solid">Check availability</a>
+        <a href="work.html" class="btn btn-ghost">View the work</a>
       </div>
     </div>
     <div class="hero-image-wrap">
@@ -93,6 +113,42 @@
     </div>
   </section>
 
+  <!-- Stats -->
+  <section class="stats-section">
+    <div class="stats">
+      <div class="stat" data-reveal>
+        <span class="stat-num">120+</span>
+        <span class="stat-label">Events covered</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat-num">8</span>
+        <span class="stat-label">Years working</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat-num">15</span>
+        <span class="stat-label">Cities &amp; countries</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat-num">6</span>
+        <span class="stat-label">Documentary series</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Featured in / clients -->
+  <section class="clients-section">
+    <div class="clients">
+      <p class="clients-label" data-reveal>As seen in</p>
+      <ul class="clients-list" data-reveal>
+        <li>The Guardian</li>
+        <li>CNN Africa</li>
+        <li>OkayAfrica</li>
+        <li>Lagos Fashion Week</li>
+        <li>British Council</li>
+      </ul>
+    </div>
+  </section>
   <!-- ============================================
        PROCESS STRIP (dark)
        ============================================ -->
@@ -130,10 +186,35 @@
       </p>
     </div>
     <div id="collection-grid" class="collection-grid">
-      <!-- Filled by JS from Google Sheets -->
+      <p class="loading">Loading…</p>
     </div>
     <div class="featured-cta" data-reveal>
       <a href="work.html" class="btn btn-ghost">See all work</a>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="testimonials-inner">
+      <blockquote class="testimonial" data-reveal>
+        <p class="testimonial-quote">
+          He captured our wedding exactly as it felt — not a single moment
+          missed, and most of the time we didn't even notice him.
+        </p>
+        <footer class="testimonial-attr">
+          — Ada &amp; Tunde · Wedding, March 2025
+        </footer>
+      </blockquote>
+
+      <blockquote class="testimonial" data-reveal>
+        <p class="testimonial-quote">
+          The documentary series he made at the festival is the most honest
+          record we have of that week. It's exactly what we needed.
+        </p>
+        <footer class="testimonial-attr">
+          — Port Harcourt Cultural Centre · 2024
+        </footer>
+      </blockquote>
     </div>
   </section>
 
@@ -144,13 +225,14 @@
     <div class="callout-inner">
       <p class="callout-kicker" data-reveal>Bookings &amp; commissions</p>
       <h2 class="callout-title" data-reveal>
-        Have an event<br>coming up?
+        The day only happens once.
       </h2>
       <p class="callout-body" data-reveal>
-        Weddings, cultural events, corporate gatherings, and documentary
-        commissions. Tell me about the day and I'll tell you how I'd cover it.
+        Most of it will blur past. The photographs are what's left — and
+        what you'll still be looking at years from now. Let's make sure
+        they're right.
       </p>
-      <a href="contact.html" class="btn btn-light" data-reveal>Get in touch</a>
+      <a href="contact.html" class="btn btn-light" data-reveal>Check availability</a>
     </div>
   </section>
 
@@ -163,6 +245,8 @@
   <script src="js/render.js"></script>
   <script src="js/gallery.js"></script>
   <script src="js/main.js"></script>
+  <!-- Sticky mobile CTA -->
+  <a href="contact.html" class="mobile-cta" id="mobile-cta">Check availability</a>
 </body>
 
 </html>

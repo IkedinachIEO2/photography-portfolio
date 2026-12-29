@@ -1,13 +1,10 @@
 // ============================================
 // PROJECT — single work detail page
-// Reads ?id=<title> from the URL, finds the
-// matching photo in Sheets, renders it with
-// caption + prev/next navigation.
 // ============================================
 
 (async function initProject() {
   const root = document.getElementById("project");
-  if (!root) return; // not on project.html
+  if (!root) return;
 
   if (!window.Sheets) {
     root.innerHTML = '<p class="empty">Data layer not loaded.</p>';
@@ -24,9 +21,10 @@
     return;
   }
 
-  const index = photos.findIndex(
-    (p) => (p.title || "").toLowerCase() === (id || "").toLowerCase()
-  );
+  const index = photos.findIndex((p) => {
+    const pid = (p.id || p.title || "").toLowerCase();
+    return pid === (id || "").toLowerCase();
+  });
 
   if (index === -1) {
     root.innerHTML = `
@@ -39,14 +37,22 @@
   }
 
   const photo = photos[index];
-  const prev = photos[index - 1] || null;
-  const next = photos[index + 1] || null;
+
+  // Scope prev/next to the same collection if possible
+  const sameCollection = photos.filter(
+    (p) => (p.collection || "").toLowerCase() === (photo.collection || "").toLowerCase()
+  );
+  const scopedIndex = sameCollection.findIndex(
+    (p) => (p.id || p.title) === (photo.id || photo.title)
+  );
+
+  const prev = sameCollection[scopedIndex - 1] || null;
+  const next = sameCollection[scopedIndex + 1] || null;
 
   document.title = `${photo.title || "Project"} — Ikedinachi Okpara`;
 
   root.innerHTML = "";
 
-  // ---- Header / meta ----
   const head = document.createElement("div");
   head.className = "project-head";
   head.innerHTML = `
@@ -55,7 +61,6 @@
   `;
   root.appendChild(head);
 
-  // ---- Large image ----
   const figure = document.createElement("figure");
   figure.className = "project-figure";
   figure.setAttribute("data-reveal", "");
@@ -75,7 +80,6 @@
   }
   root.appendChild(figure);
 
-  // ---- Prev / next nav ----
   const nav = document.createElement("nav");
   nav.className = "project-nav";
   nav.setAttribute("aria-label", "Project navigation");
@@ -83,7 +87,7 @@
   const prevLink = document.createElement("a");
   prevLink.className = "project-nav-link";
   if (prev) {
-    prevLink.href = `project.html?id=${encodeURIComponent(prev.title || "")}`;
+    prevLink.href = `project.html?id=${encodeURIComponent(prev.id || prev.title || "")}`;
     prevLink.innerHTML = `<span class="project-nav-dir">← Previous</span><span class="project-nav-title">${prev.title || "Untitled"}</span>`;
   } else {
     prevLink.classList.add("is-disabled");
@@ -93,7 +97,7 @@
   const nextLink = document.createElement("a");
   nextLink.className = "project-nav-link project-nav-link--next";
   if (next) {
-    nextLink.href = `project.html?id=${encodeURIComponent(next.title || "")}`;
+    nextLink.href = `project.html?id=${encodeURIComponent(next.id || next.title || "")}`;
     nextLink.innerHTML = `<span class="project-nav-dir">Next →</span><span class="project-nav-title">${next.title || "Untitled"}</span>`;
   } else {
     nextLink.classList.add("is-disabled");
@@ -104,7 +108,6 @@
   nav.appendChild(nextLink);
   root.appendChild(nav);
 
-  // Reveal the newly injected elements
   const revealEls = root.querySelectorAll("[data-reveal]");
   if (window.Main && typeof window.Main.observeReveal === "function") {
     window.Main.observeReveal(revealEls);

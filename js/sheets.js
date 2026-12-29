@@ -22,7 +22,9 @@ function normalizeRows(data) {
   return data
     .filter((row) => row && row.image_url)
     .map((row) => ({
+      id: String(row.id || "").trim(),
       category: String(row.category || "uncategorized").trim(),
+      collection: String(row.collection || row.category || "untitled").trim(),
       image_url: String(row.image_url || "").trim(),
       title: String(row.title || "").trim(),
       caption: String(row.caption || "").trim(),
@@ -30,6 +32,11 @@ function normalizeRows(data) {
       sort_order: Number(row.sort_order) || 0,
       visible: !/^no$/i.test(String(row.visible || "yes")),
       featured: /^yes$/i.test(String(row.featured || "no")),
+      orientation: String(row.orientation || "portrait").trim().toLowerCase(),
+      tags: String(row.tags || "")
+        .split(",")
+        .map((t) => t.trim().toLowerCase())
+        .filter(Boolean),
     }))
     .filter((row) => row.visible)
     .sort((a, b) => a.sort_order - b.sort_order);
@@ -44,7 +51,13 @@ async function loadPhotos() {
     const res = await fetch(SHEET_API_URL, { cache: "no-store" });
     if (!res.ok) throw new Error(`Sheets fetch failed: ${res.status}`);
     const data = await res.json();
-    return normalizeRows(data);
+
+    // Support both shapes: array (old) or { photos, config } (new)
+    const rawPhotos = Array.isArray(data) ? data : data.photos;
+    const config = Array.isArray(data) ? {} : (data.config || {});
+
+    window.SheetsConfig = config;
+    return normalizeRows(rawPhotos);
   } catch (err) {
     console.error("[sheets.js]", err);
     return [];

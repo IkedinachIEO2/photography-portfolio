@@ -6,6 +6,10 @@
 /**
  * Build an <img> element with sensible loading attributes.
  */
+// ============================================
+// RENDER — turns Sheets data into DOM
+// ============================================
+
 function makeImage(src, alt, opts = {}) {
   const img = document.createElement("img");
   img.src = src;
@@ -16,26 +20,38 @@ function makeImage(src, alt, opts = {}) {
   return img;
 }
 
-/**
- * Hero: first featured photo (or first photo overall)
- * into #hero-image inside the blob mask.
- */
-function renderHero(photo) {
+let heroRotationTimer = null;
+
+function renderHero(photo, featuredList) {
   const container = document.getElementById("hero-image");
   if (!container || !photo) return;
 
-  container.innerHTML = "";
-  const img = makeImage(photo.image_url, photo.alt_text || photo.title, {
-    loading: "eager",
-  });
-  container.appendChild(img);
-}
+  const list = Array.isArray(featuredList) && featuredList.length
+    ? featuredList
+    : [photo];
 
-/**
- * Collection grid: one quirky-shaped card per photo.
- * Each card shows the image + a category/title label.
- * Cards get data-reveal so they fade up on scroll.
- */
+  container.innerHTML = "";
+
+  // Create image layers for crossfade
+  list.forEach((p, i) => {
+    const img = makeImage(p.image_url, p.alt_text || p.title, {
+      loading: i === 0 ? "eager" : "lazy",
+    });
+    img.classList.add("hero-layer");
+    if (i === 0) img.classList.add("is-active");
+    container.appendChild(img);
+  });
+
+  const layers = container.querySelectorAll(".hero-layer");
+  if (layers.length <= 1) return;
+
+  let current = 0;
+  heroRotationTimer = setInterval(() => {
+    layers[current].classList.remove("is-active");
+    current = (current + 1) % layers.length;
+    layers[current].classList.add("is-active");
+  }, 6000);
+}
 function renderCollections(photos) {
   const grid = document.getElementById("collection-grid");
   if (!grid) return;
@@ -45,42 +61,49 @@ function renderCollections(photos) {
     return;
   }
 
-  grid.innerHTML = "";
+  // One cover per collection, featured photo first
+  const byCollection = photos.reduce((acc, p) => {
+    const key = p.collection || p.category;
+    if (!acc[key]) acc[key] = [];
+    acc[key].push(p);
+    return acc;
+  }, {});
 
-  photos.forEach((photo) => {
+  const covers = Object.entries(byCollection).map(([name, list]) => ({
+    name,
+    cover: list.find((p) => p.featured) || list[0],
+    count: list.length,
+  }));
+
+  const buildCard = (item) => {
     const card = document.createElement("a");
-    card.className = "collection-card";
-    card.href = `project.html?id=${encodeURIComponent(photo.title || "")}`;
-    card.setAttribute("data-reveal", "");
+    card.className = "marquee-card";
+    card.href = `collection.html?name=${encodeURIComponent(item.name)}`;
 
-    const img = makeImage(photo.image_url, photo.alt_text || photo.title, {
-      sizes: "(max-width: 700px) 100vw, (max-width: 900px) 50vw, 33vw",
+    const img = makeImage(item.cover.image_url, item.cover.alt_text || item.name, {
+      sizes: "(max-width: 700px) 68vw, 26vw",
     });
     card.appendChild(img);
 
     const label = document.createElement("span");
-    label.className = "card-label";
-    label.textContent = photo.title
-      ? `${photo.category} — ${photo.title}`
-      : photo.category;
+    label.className = "marquee-label";
+    label.textContent = `${item.name} (${item.count})`;
     card.appendChild(label);
+    return card;
+  };
 
-    grid.appendChild(card);
-  });
+  grid.innerHTML = "";
+  grid.className = "marquee";
 
-  // Re-run the reveal observer for the new cards
-  if (window.Main && typeof window.Main.observeReveal === "function") {
-    window.Main.observeReveal(grid.querySelectorAll("[data-reveal]"));
-  } else {
-    // Fallback: if main.js doesn't expose observeReveal,
-    // just show the cards immediately.
-    grid.querySelectorAll("[data-reveal]").forEach((el) =>
-      el.classList.add("is-visible")
-    );
-  }
+  const track = document.createElement("div");
+  track.className = "marquee-track";
+
+  covers.forEach((item) => track.appendChild(buildCard(item)));
+  covers.forEach((item) => track.appendChild(buildCard(item)));
+
+  grid.appendChild(track);
 }
 
-// Expose API for main.js
 window.Render = {
   renderHero,
   renderCollections,
