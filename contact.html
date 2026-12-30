@@ -15,6 +15,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap"
     rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -54,16 +55,12 @@
         <span class="status-dot" aria-hidden="true"></span>
         <span data-config="booking_status">Now booking 2026–27</span>
       </p>
-
       <p class="hero-kicker" data-reveal>Contact</p>
-
       <h1 class="contact-title" data-reveal>Let's talk</h1>
-
       <p class="contact-lead" data-reveal>
         Tell me about your event or project and I'll get back to you within
         24 hours.
       </p>
-
       <p class="packages-availability" data-reveal>
         <span data-config="availability_line">Next availability March 2026</span>
         · <span data-config="booking_note">Three slots left this season</span>
@@ -71,8 +68,8 @@
     </section>
 
     <!-- ============================================
-                 WHAT YOU GET
-                 ============================================ -->
+         WHAT YOU GET
+         ============================================ -->
     <section class="what-you-get" data-reveal>
       <p class="intro-kicker">What happens next</p>
       <div class="what-grid">
@@ -92,10 +89,11 @@
     </section>
 
     <!-- ============================================
-         CONTACT BODY
+         CONTACT BODY (details vs form)
          ============================================ -->
     <section class="contact-body">
       <div class="contact-card" data-reveal>
+        <p class="intro-kicker">Direct details</p>
         <div class="contact-item">
           <span class="contact-label">Email</span>
           <a class="contact-value" href="mailto:okparaemmanuel2017@gmail.com">
@@ -110,8 +108,7 @@
         </div>
         <div class="contact-item">
           <span class="contact-label">Instagram</span>
-          <a class="contact-value" href="https://www.instagram.com/ikedinachi_photography/" target="_blank"
-            rel="noopener">
+          <a class="contact-value" href="https://instagram.com/ikedinachi_photography" target="_blank" rel="noopener">
             @ikedinachi_photography
           </a>
         </div>
@@ -122,6 +119,8 @@
       </div>
 
       <form class="contact-form" id="contact-form" data-reveal>
+        <p class="intro-kicker">Send an enquiry</p>
+
         <div class="form-row">
           <label class="form-label" for="name">Name</label>
           <input class="form-input" type="text" id="name" name="name" required>
@@ -190,6 +189,7 @@
   <script src="js/render.js"></script>
   <script src="js/gallery.js"></script>
   <script src="js/project.js"></script>
+  <script src="js/reviews.js"></script>
   <script src="js/main.js"></script>
 </body>
 
