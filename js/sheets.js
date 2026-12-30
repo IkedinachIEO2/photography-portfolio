@@ -1,21 +1,14 @@
 // ============================================
 // GOOGLE SHEETS DATA LAYER
-// Fetches JSON from a Google Apps Script
-// Web App endpoint, normalizes rows, and
-// exposes a small API for render.js / gallery.js.
 // ============================================
 
-// Replace with your deployed Apps Script Web App URL:
-// https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
 const SHEET_API_URL =
   "https://script.google.com/macros/s/AKfycbwuUquaWAz4xA0yscEgaowMUP6lYQ0xUICKoHtejp6U9p2jFzTFDaGa-9bondS0s5DucQ/exec";
 
-/**
- * Defensive normalizer.
- * The Apps Script already returns clean objects,
- * but this guarantees the same shape even if the
- * endpoint changes or a row is malformed.
- */
+// --------------------------------------------
+// Normalizers
+// --------------------------------------------
+
 function normalizeRows(data) {
   if (!Array.isArray(data)) return [];
 
@@ -33,6 +26,7 @@ function normalizeRows(data) {
       visible: !/^no$/i.test(String(row.visible || "yes")),
       featured: /^yes$/i.test(String(row.featured || "no")),
       orientation: String(row.orientation || "portrait").trim().toLowerCase(),
+      camera_meta: String(row.camera_meta || "").trim(),
       tags: String(row.tags || "")
         .split(",")
         .map((t) => t.trim().toLowerCase())
@@ -42,32 +36,98 @@ function normalizeRows(data) {
     .sort((a, b) => a.sort_order - b.sort_order);
 }
 
-/**
- * Fetch + normalize.
- * Returns a Promise resolving to an array of photo objects.
- */
-async function loadPhotos() {
+function normalizePackages(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((p) => p && p.name)
+    .map((p) => ({
+      id: String(p.id || "").trim(),
+      tier: String(p.tier || "").trim(),
+      name: String(p.name || "").trim(),
+      description: String(p.description || "").trim(),
+      price: String(p.price || "").trim(),
+      price_note: String(p.price_note || "").trim(),
+      image_url: String(p.image_url || "").trim(),
+      features: Array.isArray(p.features)
+        ? p.features
+        : String(p.features || "")
+          .split("|")
+          .map((f) => f.trim())
+          .filter(Boolean),
+      sort_order: Number(p.sort_order) || 0,
+      visible: p.visible !== false && !/^no$/i.test(String(p.visible || "yes")),
+      featured: p.featured === true || /^yes$/i.test(String(p.featured || "no")),
+    }))
+    .filter((p) => p.visible)
+    .sort((a, b) => a.sort_order - b.sort_order);
+}
+
+function normalizeAddons(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((a) => a && a.name)
+    .map((a) => ({
+      id: String(a.id || "").trim(),
+      name: String(a.name || "").trim(),
+      description: String(a.description || "").trim(),
+      price: String(a.price || "").trim(),
+      image_url: String(a.image_url || "").trim(),
+      sort_order: Number(a.sort_order) || 0,
+      visible: a.visible !== false && !/^no$/i.test(String(a.visible || "yes")),
+    }))
+    .filter((a) => a.visible)
+    .sort((a, b) => a.sort_order - b.sort_order);
+}
+
+function normalizeTerms(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .map((t) => ({
+      sort_order: Number(t.sort_order) || 0,
+      title: String(t.title || "").trim(),
+      body: String(t.body || "").trim(),
+    }))
+    .filter((t) => t.title || t.body)
+    .sort((a, b) => a.sort_order - b.sort_order);
+}
+
+// --------------------------------------------
+// Fetchers
+// --------------------------------------------
+
+async function loadAll() {
   try {
     const res = await fetch(SHEET_API_URL, { cache: "no-store" });
     if (!res.ok) throw new Error(`Sheets fetch failed: ${res.status}`);
     const data = await res.json();
 
-    // Support both shapes: array (old) or { photos, config } (new)
-    const rawPhotos = Array.isArray(data) ? data : data.photos;
-    const config = Array.isArray(data) ? {} : (data.config || {});
+    const rawPhotos = Array.isArray(data) ? data : data.photos || [];
+    const photos = normalizeRows(rawPhotos);
+    const packages = normalizePackages(data.packages || []);
+    const addons = normalizeAddons(data.addons || []);
+    const terms = normalizeTerms(data.terms || []);
+    const config = data.config || {};
 
     window.SheetsConfig = config;
-    return normalizeRows(rawPhotos);
+    window.SheetsPackages = packages;
+    window.SheetsAddons = addons;
+    window.SheetsTerms = terms;
+
+    return photos;
   } catch (err) {
     console.error("[sheets.js]", err);
     return [];
   }
 }
 
-/**
- * Group photos by category.
- * Returns { categoryName: [photo, ...], ... }
- */
+async function loadPhotos() {
+  return loadAll();
+}
+
+// --------------------------------------------
+// Helpers
+// --------------------------------------------
+
 function groupByCategory(photos) {
   return photos.reduce((acc, photo) => {
     const key = photo.category;
@@ -77,16 +137,13 @@ function groupByCategory(photos) {
   }, {});
 }
 
-/**
- * Get the hero photo (first featured photo, or first photo overall).
- */
 function getHeroPhoto(photos) {
   return photos.find((p) => p.featured) || photos[0] || null;
 }
 
-// Expose a small global API for render.js / gallery.js / main.js
 window.Sheets = {
   loadPhotos,
+  loadAll,
   groupByCategory,
   getHeroPhoto,
 };
