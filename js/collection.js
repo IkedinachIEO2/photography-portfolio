@@ -47,10 +47,10 @@
       <h1 class="section-title" data-reveal>${name}</h1>
       <p class="section-sub" data-reveal>${inCollection.length} photographs</p>
     </header>
-    <div class="gallery-grid" id="collection-grid"></div>
+    <div class="gallery-grid" id="album-grid"></div>
   `;
 
-  const grid = root.querySelector("#collection-grid");
+  const grid = root.querySelector("#album-grid");
   grid.innerHTML = "";
 
   inCollection.forEach((photo) => {

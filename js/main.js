@@ -75,12 +75,11 @@
 // --------------------------------------------
 // 3. Bootstrap data flow
 // --------------------------------------------
-// --------------------------------------------
-// 3. Bootstrap data flow
-// --------------------------------------------
+
 (async function initData() {
   if (!window.Sheets) {
     console.warn("[main.js] Sheets API not found");
+    hideLoadingScreen();
     return;
   }
 
@@ -88,8 +87,13 @@
 
   if (!photos.length) {
     const grid = document.getElementById("collection-grid");
-    if (grid) grid.innerHTML = '<p class="empty">Could not load work. Please refresh.</p>';
+    if (grid) {
+      grid.innerHTML = '<p class="empty">Could not load work. Please refresh.</p>';
+    }
     console.warn("[main.js] No photos returned from Sheets.");
+    applyConfigText();
+    initMobileCta();
+    hideLoadingScreen();
     return;
   }
 
@@ -110,8 +114,67 @@
 
   // Sticky mobile CTA visibility
   initMobileCta();
+
+  // Hide the loading overlay once everything is rendered
+  hideLoadingScreen();
 })();
 
+// --------------------------------------------
+// 3a. Apply Config tab values to the page
+// --------------------------------------------
+function applyConfigText() {
+  const cfg = window.SheetsConfig || {};
+
+  const statusEls = document.querySelectorAll("[data-config='booking_status']");
+  statusEls.forEach((el) => {
+    if (cfg.booking_status) el.textContent = cfg.booking_status;
+  });
+
+  const noteEls = document.querySelectorAll("[data-config='booking_note']");
+  noteEls.forEach((el) => {
+    if (cfg.booking_note) el.textContent = cfg.booking_note;
+  });
+
+  const availEls = document.querySelectorAll("[data-config='availability_line']");
+  availEls.forEach((el) => {
+    if (cfg.availability_line) el.textContent = cfg.availability_line;
+  });
+
+  const respEls = document.querySelectorAll("[data-config='response_time']");
+  respEls.forEach((el) => {
+    if (cfg.response_time) el.textContent = cfg.response_time;
+  });
+}
+
+// --------------------------------------------
+// 3b. Sticky mobile CTA
+// --------------------------------------------
+function initMobileCta() {
+  const cta = document.getElementById("mobile-cta");
+  if (!cta) return;
+
+  const onScroll = () => {
+    if (window.scrollY > 400) cta.classList.add("is-visible");
+    else cta.classList.remove("is-visible");
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+// --------------------------------------------
+// 3c. Loading screen
+// --------------------------------------------
+function hideLoadingScreen() {
+  const el = document.getElementById("loading-screen");
+  if (!el) return;
+
+  // Small delay so the fade is perceptible even on fast loads
+  setTimeout(() => {
+    el.classList.add("is-hidden");
+    setTimeout(() => el.remove(), 500);
+  }, 200);
+}
 // --------------------------------------------
 // 3a. Apply Config tab values to the page
 // --------------------------------------------
@@ -245,3 +308,14 @@ function initMobileCta() {
     }
   });
 })();
+
+function hideLoadingScreen() {
+  const el = document.getElementById("loading-screen");
+  if (!el) return;
+  // Small delay so the fade is perceptible even on fast loads
+  setTimeout(() => {
+    el.classList.add("is-hidden");
+    // Remove from DOM after the fade completes to free the fixed overlay
+    setTimeout(() => el.remove(), 500);
+  }, 200);
+}

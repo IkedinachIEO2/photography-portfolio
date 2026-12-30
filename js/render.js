@@ -105,19 +105,157 @@ function renderCollections(photos) {
   };
 
   grid.innerHTML = "";
-  grid.className = "marquee";
+  grid.classList.add("marquee");
 
   const track = document.createElement("div");
   track.className = "marquee-track";
 
+  // Duplicate covers so the loop is seamless
   covers.forEach((item) => track.appendChild(buildCard(item)));
   covers.forEach((item) => track.appendChild(buildCard(item)));
 
   grid.appendChild(track);
-}
 
+  // Start the auto-scroll + drag/wheel controller
+  initMarquee(grid, track);
+}
 window.Render = {
   renderHero,
   renderCollections,
 };
 
+// ============================================
+// MARQUEE — auto-scroll + drag + wheel
+// ============================================
+// ============================================
+// MARQUEE — auto-scroll + drag + wheel
+// ============================================
+// ============================================
+// MARQUEE — auto-scroll + drag + wheel
+// Clicks on cards are preserved.
+// ============================================
+function initMarquee(container, track) {
+  if (!container || !track) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const BASE_SPEED = 0.5;
+  const DRAG_MULTIPLIER = 1.2;
+  const WHEEL_MULTIPLIER = 1.5;
+  const DRAG_THRESHOLD = 6; // px before a gesture counts as a drag
+
+  let offset = 0;
+  let isDragging = false;
+  let dragStarted = false;
+  let startX = 0;
+  let startOffset = 0;
+  let pointerId = null;
+  let boost = 0;
+  let lastTime = performance.now();
+  let halfWidth = 0;
+  let rafId = null;
+
+  function measure() {
+    halfWidth = track.scrollWidth / 2;
+  }
+  measure();
+  window.addEventListener("resize", measure);
+  track.querySelectorAll("img").forEach((img) => {
+    if (!img.complete) img.addEventListener("load", measure, { once: true });
+  });
+
+  function normalize() {
+    if (!halfWidth) return;
+    if (offset <= -halfWidth) offset += halfWidth;
+    if (offset > 0) offset -= halfWidth;
+  }
+
+  function tick(now) {
+    const dt = Math.min(now - lastTime, 50) / 16.67;
+    lastTime = now;
+
+    if (!isDragging && !reduceMotion) {
+      const currentSpeed = BASE_SPEED + boost;
+      offset -= currentSpeed * dt;
+      if (boost !== 0) {
+        boost *= Math.pow(0.92, dt);
+        if (Math.abs(boost) < 0.02) boost = 0;
+      }
+      normalize();
+    }
+
+    track.style.transform = `translateX(${offset}px)`;
+    rafId = requestAnimationFrame(tick);
+  }
+  rafId = requestAnimationFrame(tick);
+
+  // ---------- Pointer: click-safe drag ----------
+  container.addEventListener("pointerdown", (e) => {
+    // Only primary button for mouse; allow touch/pen
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    pointerId = e.pointerId;
+    startX = e.clientX;
+    startOffset = offset;
+    dragStarted = false;
+    // Do NOT setPointerCapture yet — wait until movement exceeds threshold
+  });
+
+  container.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== pointerId) return;
+
+    if (!dragStarted) {
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) < DRAG_THRESHOLD) return; // still a potential click
+      dragStarted = true;
+      isDragging = true;
+      container.classList.add("is-dragging");
+      try { container.setPointerCapture(e.pointerId); } catch (_) { }
+    }
+
+    const dx = e.clientX - startX;
+    offset = startOffset + dx * DRAG_MULTIPLIER;
+    normalize();
+    track.style.transform = `translateX(${offset}px)`;
+  });
+
+  function endPointer(e) {
+    if (e.pointerId !== pointerId) return;
+    if (isDragging) {
+      try { container.releasePointerCapture(e.pointerId); } catch (_) { }
+    }
+    isDragging = false;
+    dragStarted = false;
+    pointerId = null;
+    container.classList.remove("is-dragging");
+  }
+  container.addEventListener("pointerup", endPointer);
+  container.addEventListener("pointercancel", endPointer);
+
+  // Suppress the click only if a drag actually happened
+  container.addEventListener(
+    "click",
+    (e) => {
+      if (dragStarted) {
+        e.preventDefault();
+        e.stopPropagation();
+        dragStarted = false;
+      }
+    },
+    true // capture phase so it runs before the <a> navigates
+  );
+
+  // ---------- Wheel / trackpad ----------
+  container.addEventListener(
+    "wheel",
+    (e) => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (delta === 0) return;
+      e.preventDefault();
+      offset -= delta * WHEEL_MULTIPLIER;
+      normalize();
+      track.style.transform = `translateX(${offset}px)`;
+      boost = Math.max(-4, Math.min(4, -delta * 0.05));
+    },
+    { passive: false }
+  );
+}

@@ -83,26 +83,13 @@ function renderAddons(addons, container) {
     card.className = "addon-card";
     card.setAttribute("data-reveal", "");
 
-    const media = document.createElement("div");
-    media.className = "addon-media";
-    if (a.image_url) {
-      const img = document.createElement("img");
-      img.src = a.image_url;
-      img.alt = a.name;
-      img.loading = "lazy";
-      img.decoding = "async";
-      media.appendChild(img);
-    }
-    card.appendChild(media);
-
-    const body = document.createElement("div");
-    body.className = "addon-body";
-    body.innerHTML = `
-      <p class="addon-name">${escapeHtml(a.name)}</p>
+    card.innerHTML = `
+      <div class="addon-head">
+        <h3 class="addon-name">${escapeHtml(a.name)}</h3>
+        <span class="addon-price">${escapeHtml(a.price)}</span>
+      </div>
       <p class="addon-desc">${escapeHtml(a.description)}</p>
-      <p class="addon-price">${escapeHtml(a.price)}</p>
     `;
-    card.appendChild(body);
 
     container.appendChild(card);
   });
