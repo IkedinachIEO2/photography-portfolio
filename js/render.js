@@ -9,6 +9,13 @@
 // ============================================
 // RENDER — turns Sheets data into DOM
 // ============================================
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 function makeImage(src, alt, opts = {}) {
   const img = document.createElement("img");
@@ -79,6 +86,7 @@ function renderCollections(photos) {
     const card = document.createElement("a");
     card.className = "marquee-card";
     card.href = `collection.html?name=${encodeURIComponent(item.name)}`;
+    card.setAttribute("aria-label", `Go to album: ${item.name}`);
 
     const img = makeImage(item.cover.image_url, item.cover.alt_text || item.name, {
       sizes: "(max-width: 700px) 68vw, 26vw",
@@ -87,7 +95,11 @@ function renderCollections(photos) {
 
     const label = document.createElement("span");
     label.className = "marquee-label";
-    label.textContent = `${item.name} (${item.count})`;
+    label.innerHTML = `
+      <span class="marquee-label-name">${escapeHtml(item.name)}</span>
+      <span class="marquee-label-count">${item.count} photos</span>
+      <span class="marquee-label-link">Go to album →</span>
+    `;
     card.appendChild(label);
     return card;
   };
@@ -108,3 +120,4 @@ window.Render = {
   renderHero,
   renderCollections,
 };
+

@@ -175,16 +175,31 @@ function initMobileCta() {
   onScroll(); // set initial state
 }
 
+// --------------------------------------------
+// 4. Contact form
+// --------------------------------------------
 (function initContactForm() {
   const form = document.getElementById("contact-form");
   if (!form) return;
 
   const statusEl = document.getElementById("form-status");
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwuUquaWAz4xA0yscEgaowMUP6lYQ0xUICKoHtejp6U9p2jFzTFDaGa-9bondS0s5DucQ/exec";
+  const SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbwuUquaWAz4xA0yscEgaowMUP6lYQ0xUICKoHtejp6U9p2jFzTFDaGa-9bondS0s5DucQ/exec";
+
+  // Pre-fill subject when arriving from a "Book this package" link
+  // e.g. contact.html?package=wedding-full
+  const params = new URLSearchParams(window.location.search);
+  const pkg = params.get("package");
+  if (pkg && form.subject && !form.subject.value) {
+    const readable = pkg
+      .replace(/[-_]+/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase());
+    form.subject.value = `Booking enquiry — ${readable}`;
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    statusEl.textContent = "Sending…";
+    if (statusEl) statusEl.textContent = "Sending…";
 
     const payload = {
       name: form.name.value.trim(),
@@ -198,7 +213,7 @@ function initMobileCta() {
 
     // Honeypot: if filled, silently pretend success
     if (payload.website) {
-      statusEl.textContent = "Message sent — thank you.";
+      if (statusEl) statusEl.textContent = "Message sent — thank you.";
       form.reset();
       return;
     }
@@ -212,14 +227,20 @@ function initMobileCta() {
       const result = await res.json();
 
       if (result.ok) {
-        statusEl.textContent = "Message sent — thank you.";
+        if (statusEl) statusEl.textContent = "Message sent — thank you.";
         form.reset();
       } else {
-        statusEl.textContent = "Something went wrong. Please try again.";
+        if (statusEl) {
+          statusEl.textContent =
+            "Something went wrong. Please try again, or email directly.";
+        }
         console.error("[contact]", result.error);
       }
     } catch (err) {
-      statusEl.textContent = "Network error. Please try again.";
+      if (statusEl) {
+        statusEl.textContent =
+          "Network error. Please try again, or email directly.";
+      }
       console.error("[contact]", err);
     }
   });
