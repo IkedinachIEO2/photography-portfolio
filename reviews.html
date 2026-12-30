@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews — Ikedinachi Okpara</title>
+  <meta name="description" content="Client reviews for event and documentary photography by Ikedinachi Okpara.">
+  <meta property="og:title" content="Reviews — Ikedinachi Okpara">
+  <meta property="og:description" content="What clients say about working with Ikedinachi Okpara.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="Ikedinachi Okpara — home">
+      <img src="assets/logo.svg" alt="Ikedinachi Okpara" class="logo-img">
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"
+      aria-controls="site-nav">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+    <nav class="site-nav" id="site-nav">
+      <a href="work.html">Work</a>
+      <a href="packages.html">Packages</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="reviews-page">
+    <section class="reviews-head">
+      <p class="hero-kicker" data-reveal>Reviews</p>
+      <h1 class="section-title" data-reveal>What clients say</h1>
+      <p class="section-sub" data-reveal>
+        A selection of recent notes from weddings, events, and documentary
+        commissions.
+      </p>
+    </section>
+
+    <section class="reviews-grid" id="reviews-grid">
+      <p class="loading">Loading…</p>
+    </section>
+
+    <!-- Submit a review -->
+    <section class="review-form-section">
+      <div class="review-form-head">
+        <p class="intro-kicker" data-reveal>Worked with me?</p>
+        <h2 class="section-title" data-reveal>Leave a review</h2>
+        <p class="section-sub" data-reveal>
+          Reviews are read and added to the site by hand — selected ones
+          appear here after they're approved.
+        </p>
+      </div>
+
+      <form class="review-form" id="review-form" data-reveal>
+        <div class="form-row">
+          <label class="form-label" for="rv-name">Name</label>
+          <input class="form-input" type="text" id="rv-name" name="name" required>
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="rv-event">Event / project</label>
+          <input class="form-input" type="text" id="rv-event" name="event" placeholder="e.g. Wedding, March 2025">
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="rv-rating">Rating</label>
+          <select class="form-input form-select" id="rv-rating" name="rating">
+            <option value="5">5 — Excellent</option>
+            <option value="4">4 — Very good</option>
+            <option value="3">3 — Good</option>
+            <option value="2">2 — Fair</option>
+            <option value="1">1 — Poor</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="rv-quote">Your review</label>
+          <textarea class="form-input form-textarea" id="rv-quote" name="quote" rows="4" required></textarea>
+        </div>
+
+        <!-- Honeypot -->
+        <div class="form-row form-hp" aria-hidden="true">
+          <label class="form-label" for="rv-website">Website</label>
+          <input class="form-input" type="text" id="rv-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="btn btn-solid" type="submit">Submit review</button>
+        <p class="form-note" id="review-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Ikedinachi Okpara</p>
+  </footer>
+
+  <script src="js/sheets.js"></script>
+  <script src="js/reviews.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

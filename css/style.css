@@ -2633,6 +2633,92 @@ a.contact-value:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================
+   REVIEWS PAGE
+   ============================================ */
+.reviews-page {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--section-y) var(--gutter);
+}
+
+.reviews-head {
+  max-width: 720px;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--line);
+}
+
+.review-stars {
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  color: var(--fg);
+}
+
+.review-stars-empty {
+  color: var(--line);
+}
+
+.review-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.45;
+}
+
+.review-attr {
+  margin-top: 0.5rem;
+  font-size: clamp(0.68rem, 0.4vw + 0.62rem, 0.75rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Review form */
+.review-form-section {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 560px;
+}
+
+@media (max-width: 900px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.packages-availability {
+  margin-top: 0.75rem;
+  font-size: clamp(0.72rem, 0.4vw + 0.65rem, 0.8rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.availability-line {
+  margin-top: 1rem;
+  font-size: clamp(0.8rem, 0.35vw + 0.75rem, 0.9rem);
+  color: var(--muted);
+}
 /* ============================================
    RESPONSIVE
    ============================================ */
