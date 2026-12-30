@@ -107,11 +107,14 @@ async function loadAll() {
     const addons = normalizeAddons(data.addons || []);
     const terms = normalizeTerms(data.terms || []);
     const config = data.config || {};
+    const reviews = normalizeReviews(data.reviews || []);
 
     window.SheetsConfig = config;
     window.SheetsPackages = packages;
     window.SheetsAddons = addons;
     window.SheetsTerms = terms;
+    window.SheetsReviews = reviews;
+
 
     return photos;
   } catch (err) {
@@ -141,9 +144,34 @@ function getHeroPhoto(photos) {
   return photos.find((p) => p.featured) || photos[0] || null;
 }
 
+function getReviews() {
+  return window.SheetsReviews || [];
+}
+
 window.Sheets = {
   loadPhotos,
   loadAll,
   groupByCategory,
   getHeroPhoto,
+  getReviews,
 };
+
+function normalizeReviews(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((r) => r && r.quote)
+    .map((r) => ({
+      id: String(r.id || "").trim(),
+      name: String(r.name || "Anonymous").trim(),
+      event: String(r.event || "").trim(),
+      quote: String(r.quote || "").trim(),
+      rating: Number(r.rating) || 5,
+      date: String(r.date || "").trim(),
+      visible: r.visible !== false && !/^no$/i.test(String(r.visible || "yes")),
+      featured: r.featured === true || /^yes$/i.test(String(r.featured || "no")),
+      sort_order: Number(r.sort_order) || 0,
+    }))
+    .filter((r) => r.visible)
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .slice(0, 10);
+}
